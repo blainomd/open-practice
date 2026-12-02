@@ -1,0 +1,41 @@
+{
+  "$comment": "The one file you edit. Everything a visitor or an AI agent sees is built from it by `node build.mjs`. This example is invented: replace every field, then set example to false.",
+  "example": true,
+  "practice": {
+    "name": "Example Home Visit Practice",
+    "clinician_role": "Family nurse practitioner",
+    "npi": "1234567893",
+    "site": "https://blainomd.github.io/open-practice"
+  },
+  "customer": {
+    "who": "Adult children caring for a parent at home",
+    "need": "Know whether a change in their parent needs a visit today, and get a video visit the same day when it does",
+    "words_they_use": ["mom is more confused today", "dad fell but seems fine", "new swelling in her legs"]
+  },
+  "where": {
+    "states": ["CO"],
+    "cities": ["Boulder", "Longmont", "Denver"]
+  },
+  "start": [
+    { "mode": "video", "label": "A video visit", "how": "Call or text the number below to book. A visit link is sent to you directly, never in a public link." },
+    { "mode": "phone", "label": "A phone call back", "how": "Leave your first name and a number; the practice calls back the same business day." }
+  ],
+  "contact": {
+    "phone": "+1-303-555-0100",
+    "booking_url": ""
+  },
+  "intake": [
+    { "id": "state", "ask": "Which state is the person who needs care in right now?", "kind": "state" },
+    { "id": "who", "ask": "Who is this visit for?", "kind": "choice", "options": ["A parent", "A spouse or partner", "Myself", "Someone else"] },
+    { "id": "change", "ask": "What changed, in your own words?", "kind": "text" },
+    { "id": "since", "ask": "Since when?", "kind": "choice", "options": ["Today", "In the last 3 days", "This week", "Longer"] },
+    { "id": "doctor", "ask": "Do they have a regular doctor who knows about this?", "kind": "choice", "options": ["Yes", "No", "Not sure"] }
+  ],
+  "facts": [
+    { "says": "A clinician must hold a license in the state where the patient is at the time of a telehealth visit.", "source": "https://telehealth.hhs.gov/licensure/getting-started-licensure" },
+    { "says": "Medicare's telehealth rules and the dates they apply are listed by CMS.", "source": "https://www.cms.gov/medicare/coverage/telehealth" }
+  ],
+  "next_for_the_visitor": [
+    { "when": "They are outside the states above", "go": "https://telehealth.hhs.gov/patients", "label": "Find telehealth where the person is" }
+  ]
+}
