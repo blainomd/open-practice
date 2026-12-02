@@ -40,9 +40,11 @@ licensed in, how they want to be reached, and every clinical statement. Decide e
 
 ## The desk (after the visit)
 `desk/` turns the patient's `/start` summary into a draft visit note, and turns a note the clinician signed into a draft
-claim; see [desk/README.md](desk/README.md). An agent may help draft Objective, Assessment and Plan from the clinician's
-own words. It never fills `signed_by` or `signed_on`, never picks a code the clinician did not name, and never sends a
-claim. `node --test` proves the desk refuses an unsigned note and opens no network connection.
+claim, a draft eligibility request and a draft order sheet; see [desk/README.md](desk/README.md). An agent may help
+draft Objective, Assessment and Plan from the clinician's own words. It never fills `signed_by` or `signed_on`, never
+picks a code, test or drug the clinician did not name, and never sends a claim or an order. A role that holds no
+license to order gets an order request for another clinician to sign; never word it as an order. `node --test` proves
+the desk refuses an unsigned note and opens no network connection.
 
 ## What the clinician keeps (this repo provides none of it)
 Their license in each state, malpractice cover (ask the carrier in writing about telehealth and any AI drafts), a

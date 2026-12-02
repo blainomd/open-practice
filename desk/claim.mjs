@@ -63,7 +63,7 @@ if (isMain) {
   if (!file) { console.log('usage: node desk/claim.mjs desk/out/visit-….md'); process.exit(2); }
   const outDir = path.resolve(process.env.DESK_OUT || path.join(here, 'out'));
   if (!path.resolve(file).startsWith(outDir + path.sep)) { console.log('REFUSED read notes only from desk/out/, which git ignores'); process.exit(1); }
-  const bfile = path.join(here, 'billing.local.json');
+  const bfile = process.env.DESK_BILLING || path.join(here, 'billing.local.json');
   if (!existsSync(bfile)) { console.log('REFUSED no desk/billing.local.json: copy desk/billing.example.json and fill in your own'); process.exit(1); }
   const P = JSON.parse(readFileSync(process.env.PRACTICE || path.join(root, 'practice.json'), 'utf8'));
   const r = claimFromNote(readFileSync(file, 'utf8'), P, JSON.parse(readFileSync(bfile, 'utf8')));

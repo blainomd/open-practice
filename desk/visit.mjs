@@ -67,6 +67,10 @@ ${intake.filter((q) => q.kind !== 'state' && q.id in answers).map((q) => `- ${q.
 ## Plan
 
 
+## Orders (one line each; node desk/order.mjs drafts them for your own lab account and e-prescribing service)
+lab:
+rx:
+
 ## Coding (fill in; a claim is built only from these lines)
 diagnoses:
 service:

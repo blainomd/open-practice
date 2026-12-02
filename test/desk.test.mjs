@@ -9,6 +9,8 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { draftNote, readSummary } from '../desk/visit.mjs';
 import { claimFromNote } from '../desk/claim.mjs';
+import { eligibilityFromNote } from '../desk/eligibility.mjs';
+import { ordersFromNote, validLoinc, ordersMode } from '../desk/order.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 const P = JSON.parse(readFileSync(path.join(root, 'practice.json'), 'utf8'));
@@ -112,4 +114,74 @@ test('the published site carries no part of the desk', () => {
   const all = walk(dir).map((f) => readFileSync(f, 'utf8')).join('\n');
   rmSync(dir, { recursive: true, force: true });
   assert.ok(!/desk\/|signed_by|837P/.test(all), 'a desk file or term reached the public site');
+});
+
+test('an eligibility request is drafted from the patient lines, test-marked, with no signature needed', () => {
+  const note = sign(draftNote(P, summary(), NOW).note, { signed_by: '', signed_on: '' });
+  const r = eligibilityFromNote(note, P, billing, { now: NOW });
+  assert.equal(r.ok, true, r.problems?.join('; '));
+  assert.match(r.x12, /^ISA\*.*\*T\*:~/m);
+  assert.match(r.x12, /^ST\*270\*/m);
+  assert.match(r.x12, /NM1\*IL\*1\*Testperson\*Ada\*\*\*\*MI\*W000000001~/);
+  assert.match(r.x12, /^EQ\*30~/m);
+});
+
+test('no eligibility request without the plan and member id', () => {
+  const r = eligibilityFromNote(sign(draftNote(P, summary(), NOW).note, { member_id: '', payer_id: '' }), P, billing, { now: NOW });
+  assert.equal(r.ok, false);
+  assert.match(r.problems.join(' '), /payer/);
+  assert.match(r.problems.join(' '), /subscriber/);
+});
+
+test('LOINC check digits', () => {
+  for (const c of ['4548-4', '2345-7', '2160-0', '718-7']) assert.ok(validLoinc(c), c);
+  for (const c of ['4548-5', '45484', 'A548-4', '']) assert.ok(!validLoinc(c), c);
+});
+
+const ordered = (over = {}) => sign(draftNote(P, summary(), NOW).note, over)
+  .replace(/^lab:\s*$/m, 'lab: 4548-4 Hemoglobin A1c\nlab: 2345-7 Glucose')
+  .replace(/^rx:\s*$/m, 'rx: 860975 metformin 500 MG Oral Tablet | 1 tablet by mouth twice daily with meals | 60 | 2');
+
+test('a signed note with orders becomes one draft order sheet', () => {
+  const r = ordersFromNote(ordered({ diagnoses: 'E11.9' }), P, { now: NOW });
+  assert.equal(r.ok, true, r.problems?.join('; '));
+  assert.equal(r.labs, 2); assert.equal(r.rxs, 1);
+  assert.match(r.sheet, /^ORDER SHEET: DRAFT\. Not sent\./);
+  assert.match(r.sheet, /Hemoglobin A1c · LOINC 4548-4/);
+  assert.match(r.sheet, /RxNorm 860975\n  Directions: 1 tablet by mouth twice daily with meals\n  Quantity: 60 · Refills: 2/);
+  assert.match(r.sheet, /NPI 1234567893/);
+});
+
+for (const [what, over, edit, want] of [
+  ['an unsigned note', { signed_by: '' }, (t) => t, /not signed/],
+  ['a LOINC code with a wrong check digit', {}, (t) => t.replace('4548-4', '4548-5'), /not a LOINC code/],
+  ['a lab with no diagnosis', { diagnoses: '' }, (t) => t, /diagnoses that make it necessary/],
+  ['a prescription with no directions', {}, (t) => t.replace(/\| 1 tablet[^|]*\|/, '| |'), /directions are required/],
+  ['a prescription with no quantity', {}, (t) => t.replace('| 60 |', '| |'), /quantity is required/],
+  ['a note with no orders', {}, (t) => t.replace(/^lab: .*$/gm, 'lab:').replace(/^rx: .*$/m, 'rx:'), /no lab: or rx: lines/],
+]) {
+  test(`no order sheet from ${what}`, () => {
+    const r = ordersFromNote(edit(ordered({ diagnoses: 'E11.9', ...over })), P, { now: NOW });
+    assert.equal(r.ok, false);
+    assert.match(r.problems.join(' '), want);
+  });
+}
+
+test('a role that cannot order gets an order request for another clinician to sign, never an order sheet', () => {
+  for (const role of ['Community health worker', 'Birth doula', 'Home health aide', 'Health coach']) {
+    const Q = { ...P, practice: { ...P.practice, clinician_role: role } };
+    assert.equal(ordersMode(Q), 'co-sign', role);
+    const r = ordersFromNote(ordered({ diagnoses: 'E11.9' }), Q, { now: NOW });
+    assert.equal(r.ok, true, r.problems?.join('; '));
+    assert.match(r.sheet, /^ORDER REQUEST: DRAFT\. Not an order\./);
+    assert.ok(!/^ORDER SHEET|Ordering clinician: Example/m.test(r.sheet), role);
+  }
+});
+
+test('a practice can choose co-sign; any other value is refused', () => {
+  assert.equal(ordersMode({ practice: { clinician_role: 'Family nurse practitioner', orders: 'co-sign' } }), 'co-sign');
+  assert.equal(ordersMode(P), 'self');
+  const r = ordersFromNote(ordered({ diagnoses: 'E11.9' }), { ...P, practice: { ...P.practice, orders: 'yes' } }, { now: NOW });
+  assert.equal(r.ok, false);
+  assert.match(r.problems.join(' '), /practice\.orders/);
 });
