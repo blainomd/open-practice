@@ -30,6 +30,9 @@ Node 18 or later. No install, no dependencies.
   and the emergency line first. schema.org MedicalBusiness data with your NPI, so search and AI answer engines read it.
 - **Before your visit** (`/start`): your questions, answered in the person's browser. Anyone outside your states is
   turned away kindly before they start. Nothing is sent or stored; the person reads or pastes the summary at the visit.
+- **Join the video visit** (optional): put your video service's fixed waiting-room link in `contact.visit_url`. The
+  check refuses a link with a `?` or `#` part, so a link can never carry a patient detail. The video service sees your
+  visits, so it must sign a business associate agreement with you (45 CFR 164.504(e)).
 - **The agent layer**: `/llms.txt` and `/.well-known/agent.json` ([schema](https://solvinghealth.com/schemas/agent-manifest-v1)),
   so an AI assistant acting for a patient can find you and hand them the right page.
 - **The check** that keeps it that way, and tests that prove the check works.

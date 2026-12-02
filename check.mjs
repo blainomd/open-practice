@@ -38,6 +38,13 @@ if (!(wh.states || []).length) bad('where.states needs at least one two-letter s
 for (const s of wh.states || []) if (!/^[A-Z]{2}$/.test(s)) bad(`where.states: "${s}" is not a two-letter code`);
 if (!(P.start || []).length) bad('start needs at least one way to begin a visit');
 if (!P.contact?.phone && !P.contact?.booking_url) bad('contact needs a phone or a booking_url: a visitor must be able to reach you');
+if (P.contact?.visit_url) {
+  // A fixed waiting-room link from the clinician's own video service: the same for every visitor, so it can carry no
+  // patient detail. A query or fragment could (a name, a date of birth, an appointment that identifies someone).
+  let u = null; try { u = new URL(P.contact.visit_url); } catch {}
+  if (!u || u.protocol !== 'https:') bad('contact.visit_url must be an https address');
+  else if (u.search || u.hash) bad('contact.visit_url must be a fixed waiting-room link with no ? or # part: a link can never carry a patient detail');
+}
 if (P.contact?.booking_url && /[?#].*=/.test(P.contact.booking_url)) warn('contact.booking_url carries a query or fragment: make sure it never carries a patient detail');
 const intake = P.intake || [];
 if (!intake.length) bad('intake needs at least one question');

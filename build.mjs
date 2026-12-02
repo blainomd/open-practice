@@ -97,6 +97,7 @@ ${P.intake.map(field).join('\n')}
 <h2>Now start the visit</h2>
 ${(P.start || []).map((s) => `<div class="card"><b>${esc(s.label)}</b><br>${esc(s.how)}</div>`).join('\n')}
 <p>${contactHtml()}</p>
+${P.contact?.visit_url ? `<h2 id="join">At your visit time</h2>\n<p><a class="btn" href="${esc(P.contact.visit_url)}">Join the video visit</a></p>\n<p class="muted">This is the practice's own waiting room. Nothing about you is in the link; you give your first name when you arrive.</p>` : ''}
 </section>
 <section id="elsewhere" hidden>
 <h2>This practice can't see someone in that state</h2>
@@ -121,6 +122,7 @@ document.getElementById('copy').addEventListener('click',()=>{navigator.clipboar
 
 const actions = [
   { id: 'prepare_visit', label: `Answer ${P.intake.length} questions before a visit and get a summary to read out; runs in the browser`, url: `${site}/start#prepare`, method: 'GET', auth: 'none', uploads_data: false, phi_allowed: false, safe_to_hand_to_user: true },
+  ...(P.contact?.visit_url ? [{ id: 'join_visit', label: 'Join the practice\'s video waiting room at the visit time; the link carries nothing about the person', url: `${site}/start#join`, method: 'GET', auth: 'none', uploads_data: false, phi_allowed: false, safe_to_hand_to_user: true }] : []),
   { id: 'how_to_start', label: 'The ways to begin a visit and how to reach the practice', url: `${site}/#how`, method: 'GET', auth: 'none', uploads_data: false, safe_to_hand_to_user: true },
 ];
 const agent = {
@@ -139,7 +141,7 @@ const llms = `# ${P.practice.name}
 
 - [How to start](${site}/#how): ${(P.start || []).map((s) => s.label.toLowerCase()).join('; ')}${tel ? `; phone ${P.contact.phone}` : ''}
 - [Before your visit](${site}/start#prepare): ${P.intake.length} questions, answered in the browser; nothing is sent or stored
-- [Agent manifest](${site}/.well-known/agent.json)
+${P.contact?.visit_url ? `- [Join the video visit](${site}/start#join): the practice's own waiting room; the link carries nothing about the person\n` : ''}- [Agent manifest](${site}/.well-known/agent.json)
 
 An emergency is not a visit: 911, or 988 for a mental health crisis.
 `;

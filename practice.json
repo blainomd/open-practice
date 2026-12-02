@@ -22,7 +22,8 @@
   ],
   "contact": {
     "phone": "+1-303-555-0100",
-    "booking_url": ""
+    "booking_url": "",
+    "visit_url": ""
   },
   "intake": [
     { "id": "state", "ask": "Which state is the person who needs care in right now?", "kind": "state" },

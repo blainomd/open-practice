@@ -36,6 +36,8 @@ const CASES = [
   ['a choice with no options', (p) => { p.intake[1].options = []; }, /needs options/],
   ['a duplicate intake id', (p) => { p.intake[2].id = 'who'; }, /used twice/],
   ['an http site', (p) => { p.practice.site = 'http://example.org'; }, /https/],
+  ['a visit link that could carry a patient detail', (p) => { p.contact.visit_url = 'https://video.example.org/room?patient=ada'; }, /no \? or #/],
+  ['an http visit link', (p) => { p.contact.visit_url = 'http://video.example.org/room'; }, /visit_url must be an https/],
 ];
 for (const [name, mutate, want] of CASES) {
   test(`refuses ${name}`, () => { const p = base(); mutate(p); const r = run(p); assert.equal(r.code, 1, `check passed: ${r.out}`); assert.match(r.out, want); });
@@ -51,4 +53,19 @@ test('intake text cannot inject a script, and a page naming a send is refused', 
   assert.equal((html.match(/<script>/g) || []).length, 1, 'only the page\'s own script tag');
   assert.ok(!html.includes('</script><script>fetch'), 'the injected tag stays text');
   assert.equal(run(p).code, 1, 'the check still refuses a page that names fetch');
+});
+
+test('a fixed waiting-room link becomes a join button, an agent action and an llms line', () => {
+  const p = base(); p.contact.visit_url = 'https://video.example.org/example-practice';
+  const dir = mkdtempSync(path.join(tmpdir(), 'op-'));
+  writeFileSync(path.join(dir, 'practice.json'), JSON.stringify(p));
+  const r = spawnSync(process.execPath, [path.join(root, 'check.mjs')], { env: { ...process.env, PRACTICE: path.join(dir, 'practice.json'), SITE_DIR: path.join(dir, 'site') }, encoding: 'utf8' });
+  const start = readFileSync(path.join(dir, 'site/start.html'), 'utf8');
+  const agent = JSON.parse(readFileSync(path.join(dir, 'site/.well-known/agent.json'), 'utf8'));
+  const llms = readFileSync(path.join(dir, 'site/llms.txt'), 'utf8');
+  rmSync(dir, { recursive: true, force: true });
+  assert.equal(r.status, 0, r.stdout);
+  assert.match(start, /id="join"[\s\S]*href="https:\/\/video\.example\.org\/example-practice">Join the video visit/);
+  assert.ok(agent.actions.some((a) => a.id === 'join_visit' && a.phi_allowed === false));
+  assert.match(llms, /Join the video visit/);
 });
