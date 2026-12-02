@@ -21,7 +21,7 @@ Or open the repo in Claude Code (or another coding agent) and say:
 ## Check it
 ```bash
 node check.mjs          # builds site/ and refuses what would hurt a patient or your license
-node --test test/       # proves the check refuses each of those things
+node --test       # proves the check refuses each of those things
 ```
 Node 18 or later. No install, no dependencies.
 

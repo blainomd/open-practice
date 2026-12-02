@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: 22
       - run: node check.mjs
-      - run: node --test test/
+      - run: node --test
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name == 'push'
         with:

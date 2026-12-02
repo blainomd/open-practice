@@ -13,7 +13,7 @@ Every session, before writing code:
    is for them, and can they finish the job (prepare for a visit, then start one) without leaving?
 3. Pick the ONE change that most shortens that path. Prefer removing a step over adding a page.
 4. Make it, preferably in `practice.json` (the words) and only then in `build.mjs` (the shape).
-5. Run `node check.mjs && node --test test/`. Both must pass. Then commit; a push publishes the site.
+5. Run `node check.mjs && node --test`. Both must pass. Then commit; a push publishes the site.
 6. Tell the clinician in one line what changed for the customer, not what changed in the code.
 
 Ask the clinician only for what only they know: who they serve, the words those people use, the states they are

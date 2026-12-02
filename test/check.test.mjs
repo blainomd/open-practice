@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// node --test test/   Each case breaks practice.json one way and expects check.mjs to refuse it, naming why.
+// node --test   Each case breaks practice.json one way and expects check.mjs to refuse it, naming why.
 // If a case passes the check, the check has a hole: fix check.mjs, never the case.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
