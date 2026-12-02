@@ -1,0 +1,14 @@
+{
+  "$comment": "Copy to desk/billing.local.json (git ignores it) and replace every value with your own. Invented example.",
+  "legal_name": "Example Home Visit Practice",
+  "tin": "12-3456789",
+  "address": "1 Main St",
+  "city": "Boulder",
+  "state": "CO",
+  "zip": "80302-1234",
+  "submitter_id": "PRACTICE01",
+  "receiver_id": "CLEARHOUSE",
+  "receiver_name": "Your clearinghouse",
+  "contact": "Billing desk",
+  "phone": "3035550100"
+}

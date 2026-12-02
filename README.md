@@ -41,8 +41,13 @@ Node 18 or later. No install, no dependencies.
   so an AI assistant acting for a patient can find you and hand them the right page.
 - **The check** that keeps it that way, and tests that prove the check works.
 
+## After the visit: the desk
+[`desk/`](desk) is the back office on your own computer, and it sends nothing. It turns the patient's summary into a
+draft visit note, and a note you signed into a draft claim (ASC X12 837P, marked test). Notes stay in `desk/out/`,
+which git ignores.
+
 ## What it is not
-Not an electronic health record, a video service, a payment system or a scheduler; it links to the ones you choose.
+Not an electronic health record, a clearinghouse, a video service, a payment system or a scheduler; it links to the ones you choose.
 No diagnosis, triage or advice: you decide every clinical question at the visit. The site keeps no patient data, so
 it needs no business associate agreement; anything you connect that receives health information does.
 

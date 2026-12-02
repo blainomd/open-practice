@@ -21,7 +21,9 @@ licensed in, how they want to be reached, and every clinical statement. Decide e
 
 ## The rules
 1. **No patient data in this repo, ever:** not in code, tests, fixtures, logs, commits or issues. Test with invented
-   people only. Never put a name, a date of birth, an answer or a record in a URL.
+   people only. Never put a name, a date of birth, an answer or a record in a URL. The one exception is `desk/out/`
+   (and `desk/billing.local.json`), which git ignores: notes there stay on the clinician's computer. Never commit,
+   move or upload them, never read them unless the clinician asks in that session, and never quote them elsewhere.
 2. **A patient page sends nothing and keeps nothing:** no fetch, no form post, no storage, no cookie, nothing loaded
    from another host, 50 KB or less. What the person types stays on their device until they read it out or paste it
    at the visit. Connecting a page to a server that receives health information needs a vendor that signs a business
@@ -35,6 +37,12 @@ licensed in, how they want to be reached, and every clinical statement. Decide e
    patient is during the visit; the site turns away anyone outside `where.states` and shows them where to go instead.
 7. **The emergency line opens every page:** 911, and 988 for a mental health crisis.
 8. **Do not weaken `check.mjs` to make a change pass.** Fix the change.
+
+## The desk (after the visit)
+`desk/` turns the patient's `/start` summary into a draft visit note, and turns a note the clinician signed into a draft
+claim; see [desk/README.md](desk/README.md). An agent may help draft Objective, Assessment and Plan from the clinician's
+own words. It never fills `signed_by` or `signed_on`, never picks a code the clinician did not name, and never sends a
+claim. `node --test` proves the desk refuses an unsigned note and opens no network connection.
 
 ## What the clinician keeps (this repo provides none of it)
 Their license in each state, malpractice cover (ask the carrier in writing about telehealth and any AI drafts), a
