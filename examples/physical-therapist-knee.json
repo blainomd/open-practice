@@ -1,0 +1,99 @@
+{
+  "$comment": "An invented example for one kind of clinician. Copy it over practice.json, replace every field, then set example to false.",
+  "example": true,
+  "practice": {
+    "name": "Example Knee Therapy at Home",
+    "clinician_role": "Physical therapist",
+    "npi": "1234567893",
+    "site": ""
+  },
+  "customer": {
+    "who": "Adults with knee arthritis who want to stay active",
+    "need": "Learn exercises they can do at home, checked by a physical therapist over video, before deciding about surgery",
+    "words_they_use": [
+      "my knee is stiff in the morning",
+      "stairs hurt",
+      "I was told I might need a replacement"
+    ]
+  },
+  "where": {
+    "states": [
+      "CO",
+      "UT"
+    ],
+    "cities": [
+      "Denver",
+      "Salt Lake City"
+    ]
+  },
+  "start": [
+    {
+      "mode": "video",
+      "label": "A video visit",
+      "how": "Call or text the number below to book. A visit link is sent to you directly, never in a public link."
+    }
+  ],
+  "contact": {
+    "phone": "+1-303-555-0100",
+    "booking_url": "",
+    "visit_url": ""
+  },
+  "intake": [
+    {
+      "id": "state",
+      "ask": "Which state are you in right now?",
+      "kind": "state"
+    },
+    {
+      "id": "side",
+      "ask": "Which knee?",
+      "kind": "choice",
+      "options": [
+        "Left",
+        "Right",
+        "Both"
+      ]
+    },
+    {
+      "id": "hard",
+      "ask": "What is hardest to do now, in your own words?",
+      "kind": "text"
+    },
+    {
+      "id": "since",
+      "ask": "How long has it been like this?",
+      "kind": "choice",
+      "options": [
+        "Under 3 months",
+        "3 to 12 months",
+        "Over a year"
+      ]
+    },
+    {
+      "id": "space",
+      "ask": "Do you have room at home to lie down and stand near a chair?",
+      "kind": "choice",
+      "options": [
+        "Yes",
+        "Not sure"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "says": "A clinician must hold a license in the state where the patient is at the time of a telehealth visit.",
+      "source": "https://telehealth.hhs.gov/licensure/getting-started-licensure"
+    },
+    {
+      "says": "Medicare's telehealth rules and the dates they apply are listed by CMS.",
+      "source": "https://www.cms.gov/medicare/coverage/telehealth"
+    }
+  ],
+  "next_for_the_visitor": [
+    {
+      "when": "They are outside the states above",
+      "go": "https://telehealth.hhs.gov/patients",
+      "label": "Find telehealth where the person is"
+    }
+  ]
+}

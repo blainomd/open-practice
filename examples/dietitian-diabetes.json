@@ -1,0 +1,95 @@
+{
+  "$comment": "An invented example for one kind of clinician. Copy it over practice.json, replace every field, then set example to false.",
+  "example": true,
+  "practice": {
+    "name": "Example Kitchen Table Nutrition",
+    "clinician_role": "Registered dietitian",
+    "npi": "1234567893",
+    "site": ""
+  },
+  "customer": {
+    "who": "Adults newly told they have type 2 diabetes",
+    "need": "Plan meals they already like around their new diagnosis, with a dietitian, over video from their own kitchen",
+    "words_they_use": [
+      "my doctor said my A1c is high",
+      "what can I still eat",
+      "I don't want to give up rice"
+    ]
+  },
+  "where": {
+    "states": [
+      "CO"
+    ],
+    "cities": [
+      "Boulder",
+      "Aurora"
+    ]
+  },
+  "start": [
+    {
+      "mode": "video",
+      "label": "A video visit",
+      "how": "Call or text the number below to book. A visit link is sent to you directly, never in a public link."
+    },
+    {
+      "mode": "phone",
+      "label": "A phone call back",
+      "how": "Leave your first name and a number; the practice calls back the same business day."
+    }
+  ],
+  "contact": {
+    "phone": "+1-303-555-0100",
+    "booking_url": "",
+    "visit_url": ""
+  },
+  "intake": [
+    {
+      "id": "state",
+      "ask": "Which state are you in right now?",
+      "kind": "state"
+    },
+    {
+      "id": "when",
+      "ask": "When were you told?",
+      "kind": "choice",
+      "options": [
+        "This month",
+        "This year",
+        "Longer ago"
+      ]
+    },
+    {
+      "id": "cook",
+      "ask": "Who cooks most meals at home?",
+      "kind": "choice",
+      "options": [
+        "Me",
+        "Someone else",
+        "We share it",
+        "We mostly eat out"
+      ]
+    },
+    {
+      "id": "foods",
+      "ask": "Which foods would you most like to keep eating?",
+      "kind": "text"
+    }
+  ],
+  "facts": [
+    {
+      "says": "A clinician must hold a license in the state where the patient is at the time of a telehealth visit.",
+      "source": "https://telehealth.hhs.gov/licensure/getting-started-licensure"
+    },
+    {
+      "says": "Medicare's telehealth rules and the dates they apply are listed by CMS.",
+      "source": "https://www.cms.gov/medicare/coverage/telehealth"
+    }
+  ],
+  "next_for_the_visitor": [
+    {
+      "when": "They are outside the states above",
+      "go": "https://telehealth.hhs.gov/patients",
+      "label": "Find telehealth where the person is"
+    }
+  ]
+}

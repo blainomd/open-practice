@@ -14,6 +14,10 @@ An AI coding agent keeps improving it with you, under the rules in [AGENTS.md](A
 3. **Push.** The included workflow runs the check and publishes to GitHub Pages (turn it on once: Settings › Pages ›
    Source: GitHub Actions). Any static host works too: the site is the `site/` folder.
 
+Starting points for other kinds of practice are in [`examples/`](examples): a physical therapist for knee arthritis,
+a dietitian for people new to type 2 diabetes, a counselor for family caregivers. Copy one over `practice.json`. All are
+invented, and each passes the check.
+
 Or open the repo in Claude Code (or another coding agent) and say:
 
 > Read AGENTS.md. I am a [your role] in [your states]. I help [who] with [the need]. Make this practice mine.
@@ -21,7 +25,7 @@ Or open the repo in Claude Code (or another coding agent) and say:
 ## Check it
 ```bash
 node check.mjs          # builds site/ and refuses what would hurt a patient or your license
-node --test       # proves the check refuses each of those things
+node --test             # proves the check refuses each of those things
 ```
 Node 18 or later. No install, no dependencies.
 

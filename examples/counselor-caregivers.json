@@ -1,0 +1,92 @@
+{
+  "$comment": "An invented example for one kind of clinician. Copy it over practice.json, replace every field, then set example to false.",
+  "example": true,
+  "practice": {
+    "name": "Example Caregiver Counseling",
+    "clinician_role": "Licensed professional counselor",
+    "npi": "1234567893",
+    "site": ""
+  },
+  "customer": {
+    "who": "Adults caring for a parent or spouse at home",
+    "need": "Talk with a counselor about the strain of caregiving, by video at a time that fits around care",
+    "words_they_use": [
+      "I'm exhausted",
+      "I feel guilty all the time",
+      "no one else helps"
+    ]
+  },
+  "where": {
+    "states": [
+      "CO",
+      "NM"
+    ],
+    "cities": [
+      "Colorado Springs",
+      "Albuquerque"
+    ]
+  },
+  "start": [
+    {
+      "mode": "video",
+      "label": "A video visit",
+      "how": "Call or text the number below to book. A visit link is sent to you directly, never in a public link."
+    }
+  ],
+  "contact": {
+    "phone": "+1-303-555-0100",
+    "booking_url": "",
+    "visit_url": ""
+  },
+  "intake": [
+    {
+      "id": "state",
+      "ask": "Which state are you in right now?",
+      "kind": "state"
+    },
+    {
+      "id": "caring",
+      "ask": "Who are you caring for?",
+      "kind": "choice",
+      "options": [
+        "A parent",
+        "A spouse or partner",
+        "A child",
+        "Someone else"
+      ]
+    },
+    {
+      "id": "time",
+      "ask": "When could you talk without the person you care for in the room?",
+      "kind": "choice",
+      "options": [
+        "Mornings",
+        "Afternoons",
+        "Evenings",
+        "Not sure yet"
+      ]
+    },
+    {
+      "id": "hope",
+      "ask": "What would you like to be different?",
+      "kind": "text"
+    }
+  ],
+  "facts": [
+    {
+      "says": "A clinician must hold a license in the state where the patient is at the time of a telehealth visit.",
+      "source": "https://telehealth.hhs.gov/licensure/getting-started-licensure"
+    },
+    {
+      "says": "Medicare's telehealth rules and the dates they apply are listed by CMS.",
+      "source": "https://www.cms.gov/medicare/coverage/telehealth"
+    }
+  ],
+  "next_for_the_visitor": [
+    {
+      "when": "They are outside the states above",
+      "go": "https://telehealth.hhs.gov/patients",
+      "label": "Find telehealth where the person is"
+    }
+  ]
+}

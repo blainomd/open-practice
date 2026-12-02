@@ -3,7 +3,7 @@
 // If a case passes the check, the check has a hole: fix check.mjs, never the case.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -19,6 +19,11 @@ const run = (p) => {
 };
 
 test('the example passes', () => { const r = run(base()); assert.equal(r.code, 0, r.out); });
+
+// Every example in examples/ is a starting point a clinician copies, so each must pass the same check.
+for (const f of readdirSync(path.join(root, 'examples')).filter((f) => f.endsWith('.json'))) {
+  test(`examples/${f} passes`, () => { const r = run(JSON.parse(readFileSync(path.join(root, 'examples', f), 'utf8'))); assert.equal(r.code, 0, r.out); });
+}
 
 const CASES = [
   ['a bad NPI check digit', (p) => { p.practice.npi = '1841387625'; }, /check digit/],
