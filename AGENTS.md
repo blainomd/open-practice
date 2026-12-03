@@ -46,6 +46,11 @@ picks a code, test or drug the clinician did not name, and never sends a claim o
 license to order gets an order request for another clinician to sign; never word it as an order. `node --test` proves
 the desk refuses an unsigned note and opens no network connection.
 
+## A group (several clinicians)
+`group/group.json` lists member practices; `node group/check.mjs` checks each member with `check.mjs`, then builds
+`site/group/`. An agent never shows a member for a state that member is not licensed in, never routes by symptom or
+urgency (only by where the person is), and never writes an offer of pay, equity or shares on the page.
+
 ## What the clinician keeps (this repo provides none of it)
 Their license in each state, malpractice cover (ask the carrier in writing about telehealth and any AI drafts), a
 business associate agreement with any vendor that touches patient data, the video or phone service they use for

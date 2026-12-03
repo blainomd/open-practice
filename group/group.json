@@ -1,0 +1,21 @@
+{
+  "$comment": "A group: several clinicians, each with their own open-practice site, behind one front door. `node group/build.mjs` builds it into site/group/; `node group/check.mjs` refuses what would hurt a patient or a member's license. This example is invented: replace every field, then set example to false.",
+  "example": true,
+  "group": {
+    "name": "Example Care at Home Group",
+    "site": "https://blainomd.github.io/open-practice/group",
+    "promise": "Find the one clinician here licensed where you are, then keep seeing that same person."
+  },
+  "ownership": "Each clinician owns their own practice: its site, its patients, its records and its billing under their own NPI. The group shares this front door and nothing else.",
+  "not_here": [
+    "Procedures, or anything that needs hands on the body",
+    "Care whose main treatment is a controlled substance",
+    "Hospital or urgent care"
+  ],
+  "members": [
+    { "practice": "practice.json" },
+    { "practice": "examples/physical-therapist-knee.json" },
+    { "practice": "examples/dietitian-diabetes.json" },
+    { "practice": "examples/counselor-caregivers.json" }
+  ]
+}

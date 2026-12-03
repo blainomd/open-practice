@@ -46,6 +46,15 @@ Node 18 or later. No install, no dependencies.
 draft visit note, and a note you signed into a draft claim (ASC X12 837P, marked test). Notes stay in `desk/out/`,
 which git ignores.
 
+## A group: several clinicians, one front door
+[`group/`](group) puts several open-practice sites behind one page. A person says which state they are in and sees only
+the clinicians licensed there, then starts with one of them at that clinician's own site; going back means going back
+to the same person. Each clinician keeps their own practice, patients, records and billing under their own NPI; the
+group shares the front door and nothing else. List each member's `practice.json` in `group/group.json`, say what the
+group does not take, and run `node group/check.mjs`: every member must pass the single-practice check, each one is
+shown only for the states it is licensed in, and the page makes no price, praise or ownership offer (offering a stake
+in a group is a securities question for counsel). [See the example group](https://blainomd.github.io/open-practice/group/).
+
 ## What it is not
 Not an electronic health record, a clearinghouse, a video service, a payment system or a scheduler; it links to the ones you choose.
 No diagnosis, triage or advice: you decide every clinical question at the visit. The site keeps no patient data, so
