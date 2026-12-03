@@ -37,6 +37,8 @@ licensed in, how they want to be reached, and every clinical statement. Decide e
    patient is during the visit; the site turns away anyone outside `where.states` and shows them where to go instead.
 7. **The emergency line opens every page:** 911, and 988 for a mental health crisis.
 8. **Do not weaken `check.mjs` to make a change pass.** Fix the change.
+9. **The home page tells a self-pay patient they may ask for a Good Faith Estimate** (`#estimate`). Federal rule
+   45 CFR 149.610(b)(1)(iii)(A) requires the notice on the practice's website; `check.mjs` refuses a site without it.
 
 ## The desk (after the visit)
 `desk/` turns the patient's `/start` summary into a draft visit note, and turns a note the clinician signed into a draft

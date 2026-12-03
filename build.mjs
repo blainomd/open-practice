@@ -65,6 +65,9 @@ const index = page(
 <h2 id="how">How to start</h2>
 ${(P.start || []).map((s) => `<div class="card"><b>${esc(s.label)}</b><br>${esc(s.how)}</div>`).join('\n')}
 <p>${contactHtml()}</p>
+<h2 id="estimate">If you pay for care yourself</h2>
+<p>If you have no insurance, or will not use it for this care, you can ask ${esc(P.practice.name)} for a Good Faith Estimate of the expected charges, when you schedule or whenever you ask about cost. It comes in writing and lists each expected service with its code. If the bill is substantially more than the estimate, you can dispute it. <a href="https://www.cms.gov/medical-bill-rights/help/guides/good-faith-estimate">Your right to a Good Faith Estimate (CMS)</a></p>
+<p class="muted">To see what Medicare allows for a code where you live, as a reference: <a href="https://solvinghealth.com/before-you-pay">solvinghealth.com/before-you-pay</a>.</p>
 <h2 id="sounds-like">It sounds like this</h2>
 <ul>${(P.customer.words_they_use || []).map((w) => `<li>&ldquo;${esc(w)}&rdquo;</li>`).join('')}</ul>
 <h2 id="facts">Facts, with where each came from</h2>
@@ -141,6 +144,7 @@ const llms = `# ${P.practice.name}
 
 - [How to start](${site}/#how): ${(P.start || []).map((s) => s.label.toLowerCase()).join('; ')}${tel ? `; phone ${P.contact.phone}` : ''}
 - [Before your visit](${site}/start#prepare): ${P.intake.length} questions, answered in the browser; nothing is sent or stored
+- [If you pay for care yourself](${site}/#estimate): ask for a Good Faith Estimate (45 CFR 149.610)
 ${P.contact?.visit_url ? `- [Join the video visit](${site}/start#join): the practice's own waiting room; the link carries nothing about the person\n` : ''}- [Agent manifest](${site}/.well-known/agent.json)
 
 An emergency is not a visit: 911, or 988 for a mental health crisis.

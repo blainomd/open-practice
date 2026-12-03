@@ -87,6 +87,10 @@ if (!problems.length) {
     if (/<form\b[^>]*\baction=/i.test(html)) bad(`${rel} has a form that posts somewhere`);
     if (!/href="tel:911"/.test(html)) bad(`${rel} does not open with the emergency line`);
   }
+  // 45 CFR 149.610(b)(1)(iii)(A): the availability of a Good Faith Estimate for uninsured or self-pay people must be
+  // prominently displayed on the practice's website. https://www.ecfr.gov/current/title-45/section-149.610
+  const home = existsSync(path.join(OUT, 'index.html')) ? readFileSync(path.join(OUT, 'index.html'), 'utf8') : '';
+  if (!/<h2 id="estimate">[^<]*<\/h2>\s*<p>[^]*?Good Faith Estimate[^]*?href="https:\/\/www\.cms\.gov\//.test(home)) bad('index.html does not tell a self-pay patient they may ask for a Good Faith Estimate, which the website must show (45 CFR 149.610(b)(1)(iii)(A))');
   const agent = JSON.parse(readFileSync(path.join(OUT, '.well-known/agent.json'), 'utf8'));
   const llms = readFileSync(path.join(OUT, 'llms.txt'), 'utf8');
   for (const a of agent.actions) {

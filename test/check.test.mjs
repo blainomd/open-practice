@@ -60,6 +60,19 @@ test('intake text cannot inject a script, and a page naming a send is refused', 
   assert.equal(run(p).code, 1, 'the check still refuses a page that names fetch');
 });
 
+test('every practice site shows the Good Faith Estimate notice the rule requires on the website', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'op-'));
+  writeFileSync(path.join(dir, 'practice.json'), JSON.stringify(base()));
+  const r = spawnSync(process.execPath, [path.join(root, 'check.mjs')], { env: { ...process.env, PRACTICE: path.join(dir, 'practice.json'), SITE_DIR: path.join(dir, 'site') }, encoding: 'utf8' });
+  const home = readFileSync(path.join(dir, 'site/index.html'), 'utf8');
+  const llms = readFileSync(path.join(dir, 'site/llms.txt'), 'utf8');
+  rmSync(dir, { recursive: true, force: true });
+  assert.equal(r.status, 0, r.stdout);
+  assert.match(home, /<h2 id="estimate">If you pay for care yourself<\/h2>[\s\S]*Good Faith Estimate[\s\S]*href="https:\/\/www\.cms\.gov\/medical-bill-rights\/help\/guides\/good-faith-estimate"/);
+  assert.ok(home.indexOf('id="estimate"') < home.indexOf('id="facts"'), 'the notice sits above the fold of facts, not at the bottom');
+  assert.match(llms, /#estimate\): ask for a Good Faith Estimate/);
+});
+
 test('a fixed waiting-room link becomes a join button, an agent action and an llms line', () => {
   const p = base(); p.contact.visit_url = 'https://video.example.org/example-practice';
   const dir = mkdtempSync(path.join(tmpdir(), 'op-'));
